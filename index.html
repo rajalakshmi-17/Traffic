@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="AI-driven Smart Traffic Management System Dashboard and Simulation.">
+    <title>SmartFlow | City Traffic Controller</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar glass-panel">
+            <div class="logo">
+                <div class="logo-icon"></div>
+                <h1>SmartFlow</h1>
+            </div>
+            <nav>
+                <button class="nav-btn active" id="btn-mode-single">Single Junction</button>
+                <button class="nav-btn" id="btn-mode-network">City Network</button>
+            </nav>
+            <div class="settings">
+                <h3>Global Controls</h3>
+                
+                <div class="control-group">
+                    <label for="traffic-density">Traffic Density <span id="val-density">50%</span></label>
+                    <input type="range" id="traffic-density" min="10" max="100" value="50">
+                </div>
+                
+                <div class="control-group">
+                    <label for="sim-speed">Simulation Speed <span id="val-speed">1x</span></label>
+                    <input type="range" id="sim-speed" min="1" max="5" value="1" step="1">
+                </div>
+                
+                <div class="toggle-group">
+                    <label>Enable AI Optimization</label>
+                    <label class="switch">
+                        <input type="checkbox" id="ai-toggle" checked>
+                        <span class="slider round"></span>
+                    </label>
+                </div>
+
+                <div class="toggle-group">
+                    <label>Include Public Transit</label>
+                    <label class="switch">
+                        <input type="checkbox" id="bus-toggle" checked>
+                        <span class="slider round"></span>
+                    </label>
+                </div>
+            </div>
+            
+            <div class="legend-panel">
+                <h3>Legend</h3>
+                <ul>
+                    <li><span class="color-box car-normal"></span> Normal Vehicle</li>
+                    <li><span class="color-box car-bus"></span> Public Transit</li>
+                    <li><span class="color-box signal-g"></span> Green Signal</li>
+                    <li><span class="color-box signal-y"></span> Yellow Signal</li>
+                    <li><span class="color-box signal-r"></span> Red Signal</li>
+                </ul>
+            </div>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            <!-- Top Dashboard Stats -->
+            <header class="top-stats">
+                <div class="stat-card glass-panel group-1">
+                    <p class="stat-label">Total Vehicles</p>
+                    <h2 class="stat-value" id="stat-vehicles">0</h2>
+                    <p class="stat-sub">Active in simulation</p>
+                </div>
+                <div class="stat-card glass-panel group-2">
+                    <p class="stat-label">Average Wait Time</p>
+                    <h2 class="stat-value" id="stat-wait">0.0s</h2>
+                    <p class="stat-sub" id="stat-wait-trend">-</p>
+                </div>
+                <div class="stat-card glass-panel group-3">
+                    <p class="stat-label">City Congestion</p>
+                    <h2 class="stat-value" id="stat-congestion">Low</h2>
+                    <div class="progress-bar-container">
+                        <div class="progress-bar" id="bar-congestion" style="width: 20%; background: #4ade80;"></div>
+                    </div>
+                </div>
+                <div class="stat-card glass-panel group-4">
+                    <p class="stat-label">AI Status</p>
+                    <h2 class="stat-value" id="stat-ai">Active (Q-Learning)</h2>
+                    <p class="stat-sub">Rewarding flow efficiency</p>
+                </div>
+            </header>
+
+            <!-- Simulation Canvas Area -->
+            <section class="simulation-container glass-panel">
+                <canvas id="sim-canvas"></canvas>
+                <div id="ai-insight-panel" class="ai-insight">
+                    <h4>Agent Insights</h4>
+                    <p id="insight-text">Monitoring junction queues...</p>
+                </div>
+            </section>
+        </main>
+    </div>
+    
+    <script src="utils.js"></script>
+    <script src="models.js"></script>
+    <script src="ai.js"></script>
+    <script src="simulation.js"></script>
+    <script src="ui.js"></script>
+    <script src="main.js"></script>
+</body>
+</html>
