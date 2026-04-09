@@ -88,7 +88,7 @@ class Vehicle {
         this.vel = this.vel.add(this.acc);
         // speed limit
         if (this.vel.mag() > targetSpeed) {
-            this.vel.normalize().mult(targetSpeed);
+            this.vel = this.vel.normalize().mult(targetSpeed);
             if(targetSpeed === 0) this.vel = new Vector2D(0,0);
         }
         
